@@ -1,0 +1,30 @@
+# Build output and local package state
+bin/
+obj/
+packages/
+.vs/
+.idea/
+*.user
+*.suo
+
+# Proprietary references and copied game files
+refs/
+lib/
+hollow_knight_Data/
+*.dll
+*.exe
+*.pdb
+*.mdb
+*.assets
+*.resS
+*.resource
+
+# Local test artifacts
+artifacts/
+dist/
+*.log
+ModLog*.txt
+Client.log
+output_log.txt
+*.pid
+
