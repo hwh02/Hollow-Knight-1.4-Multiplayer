@@ -14,14 +14,16 @@ The ZIP contains `HKMP.dll` and the English and Chinese README files.
 
 ## Features
 
-- Online co-op adventure and Boss fights
+- Online player presence, movement and actions in the same room
 - PvP with configurable nail, spell and charm damage
 - PvP body-contact damage and teams
 - Player skins, names and map sharing
 - Player movement, animation and combat-effect synchronization
 - Built-in host mode: one player runs the server while playing
 
-**Release status:** experimental pre-release. Build, loading, two-client connection, same-scene spawning and PvP setting synchronization have been verified. Long play sessions, every Boss encounter and live PvP combat still need broader testing.
+**Release status:** experimental pre-release. Build, loading, two-client connection, same-scene spawning and PvP setting synchronization have been verified. Long play sessions and live PvP combat still need broader testing.
+
+**Current Boss limitation:** HKMP 0.5.0 does not yet synchronize ordinary enemies or Boss health, phases, hits and damage. Enemies remain tied to each player's save. If you have already defeated a Boss, you cannot currently join or damage that Boss on a friend's save. Co-op Boss support still requires further porting.
 
 ## Supported game
 

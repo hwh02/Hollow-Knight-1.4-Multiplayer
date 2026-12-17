@@ -12,3 +12,9 @@
 - Updated assembly metadata and exposed mod version to `0.5.0-legacy.1`.
 - Verified compile, load, host/guest handshake, same-scene remote-player spawning, and PvP setting propagation.
 
+## Known limitations
+
+- Ordinary enemies and Bosses are not synchronized by the v0.5.0 base. The experimental entity hook is disabled, and player projectiles/attacks are visual or PvP-only rather than damage to another client's enemies.
+- Each player's world progression, Geo, Shade and Boss defeat state remain tied to that player's save.
+- The inherited TCP/UDP protocol is unencrypted and has no account authentication; use only with trusted players on a private VPN.
+
