@@ -8,11 +8,11 @@ namespace HKMP.Networking {
         // Number of milliseconds between sending packets if the channel is clear
         public const int HighSendRate = 17;
         // Number of milliseconds between sending packet if the channel is congested
-        private const int LowSendRate = 50;
+        private const int LowSendRate = 33;
         // The maximum expected round trip time
-        private const int MaximumExpectedRtt = 2000;
+        private const int MaximumExpectedRtt = 3000;
         // The round trip time threshold after which we switch to the low send rate
-        private const int CongestionThreshold = 500;
+        private const int CongestionThreshold = 800;
         
         // The time thresholds (in milliseconds) in which we need to have a good RTT before switching send rates
         private const int MaximumSwitchThreshold = 60000;
@@ -180,12 +180,12 @@ namespace HKMP.Networking {
                 if (sentPacket.Stopwatch.ElapsedMilliseconds > MaximumExpectedRtt) {
                     _sentQueue.Remove(seqSentPacketPair.Key);
 
-                    Logger.Info(this, $"Packet ack of seq: {seqSentPacketPair.Key} exceeded maximum RTT, assuming lost");
+                    Logger.Debug(this, $"Packet ack of seq: {seqSentPacketPair.Key} exceeded maximum RTT, assuming lost");
 
                     // Check if this packet contained information that needed to be reliable
                     // and if so, resend the data by adding it to the current packet
                     if (sentPacket.Packet.ContainsReliableData()) {
-                        Logger.Info(this, "  Packet contained reliable data, resending data");
+                        Logger.Debug(this, "  Packet contained reliable data, resending data");
                         
                         _udpUpdateManager.ResendReliableData(sentPacket.Packet);
                     }

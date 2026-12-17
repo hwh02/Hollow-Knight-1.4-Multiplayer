@@ -1,6 +1,6 @@
 # Integration test record
 
-Date: 2026-12-17
+Date: 2026-12-17 – 2026-12-18
 
 ## Environment
 
@@ -54,4 +54,13 @@ The host also reported `PvP is now enabled`. No `[ERROR]` or `Exception` entries
 - Long-running memory, reconnect and NAT behavior
 
 These remain part of the soak-test checklist before advertising the fork as a complete HKMP replacement.
+
+## 0.5.0-legacy.2 localization and transport-tuning candidate
+
+- Built on Windows with the .NET 8 SDK against Modding API `1.4.3.2-60` and the 32-bit GOG Unity references: `0 warnings`, `0 errors`.
+- The final `v0.5.0-legacy.2` binary was rebuilt after the version metadata bump and packaged with SHA-256 `8D9DD31DC7E0F88487E07B7962D547C7E81E52346EF4383F9720D64A384DAD96`.
+- Before that metadata-only final bump, the same feature set was loaded into two disposable 1.4.3.2 instances. Both processes selected the Chinese fonts (`NotoSerifCJKsc-Regular` for UI and `chinese_body_bold` for player names), connected through the revised 64-bit UDP ACK header, spawned the remote player in the same scene, and propagated PvP map/combat settings. Host-side logs showed client IDs 0 and 1 with `PvP 已启用` and `地图位置已始终显示`.
+- The local smoke run emitted UDP receive warnings while the short-lived test clients were tearing down, but no `[ERROR]` or managed `Exception` entries appeared in the relevant 23:57 run log.
+- The experimental False Knight entity hook was deliberately disabled before the final build because it was not part of the verified scenario.
+- Still not verified: physical WAN play, long sessions, live PvP damage, Boss synchronization, and safe public-internet hosting.
 

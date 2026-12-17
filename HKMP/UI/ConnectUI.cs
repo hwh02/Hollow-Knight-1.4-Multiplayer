@@ -62,7 +62,7 @@ namespace HKMP.UI {
                 _connectUiObject,
                 new Vector2(x, y),
                 new Vector2(200, 30),
-                "Multiplayer",
+                "多人联机",
                 FontManager.UIFontRegular,
                 24
             );
@@ -73,7 +73,7 @@ namespace HKMP.UI {
                 _connectUiObject,
                 new Vector2(x, y),
                 new Vector2(200, 30),
-                "Join",
+                "加入游戏",
                 FontManager.UIFontRegular,
                 18
             );
@@ -84,7 +84,7 @@ namespace HKMP.UI {
                 _connectUiObject,
                 new Vector2(x, y),
                 _modSettings.JoinAddress,
-                "IP Address"
+                "IP 地址"
             );
 
             y -= 40;
@@ -94,7 +94,7 @@ namespace HKMP.UI {
                 _connectUiObject,
                 new Vector2(x, y),
                 joinPort == -1 ? "" : joinPort.ToString(),
-                "Port",
+                "端口",
                 characterValidation: InputField.CharacterValidation.Integer
             );
 
@@ -105,7 +105,7 @@ namespace HKMP.UI {
                 _connectUiObject,
                 new Vector2(x, y),
                 username,
-                "Username"
+                "用户名"
             );
 
             y -= 40;
@@ -113,14 +113,14 @@ namespace HKMP.UI {
             _connectButton = new ButtonComponent(
                 _connectUiObject,
                 new Vector2(x, y),
-                "Connect"
+                "连接"
             );
             _connectButton.SetOnPress(OnConnectButtonPressed);
 
             _disconnectButton = new ButtonComponent(
                 _connectUiObject,
                 new Vector2(x, y),
-                "Disconnect"
+                "断开连接"
             );
             _disconnectButton.SetOnPress(OnDisconnectButtonPressed);
             _disconnectButton.SetActive(false);
@@ -142,7 +142,7 @@ namespace HKMP.UI {
             new ButtonComponent(
                 _connectUiObject,
                 new Vector2(x, y),
-                "Settings"
+                "设置"
             ).SetOnPress(() => {
                 _connectUiObject.SetActive(false);
                 _clientSettingsUiObject.SetActive(true);
@@ -154,7 +154,7 @@ namespace HKMP.UI {
                 _connectUiObject,
                 new Vector2(x, y),
                 new Vector2(200, 30),
-                "Host",
+                "主机",
                 FontManager.UIFontRegular,
                 18
             );
@@ -166,7 +166,7 @@ namespace HKMP.UI {
                 _connectUiObject,
                 new Vector2(x, y),
                 hostPort == -1 ? "" : hostPort.ToString(),
-                "Port",
+                "端口",
                 characterValidation: InputField.CharacterValidation.Integer
             );
 
@@ -175,14 +175,14 @@ namespace HKMP.UI {
             _startButton = new ButtonComponent(
                 _connectUiObject,
                 new Vector2(x, y),
-                "Start"
+                "启动服务器"
             );
             _startButton.SetOnPress(OnStartButtonPressed);
 
             _stopButton = new ButtonComponent(
                 _connectUiObject,
                 new Vector2(x, y),
-                "Stop"
+                "停止服务器"
             );
             _stopButton.SetOnPress(OnStopButtonPressed);
             _stopButton.SetActive(false);
@@ -204,7 +204,7 @@ namespace HKMP.UI {
             new ButtonComponent(
                 _connectUiObject,
                 new Vector2(x, y),
-                "Settings"
+                "设置"
             ).SetOnPress(() => {
                 _connectUiObject.SetActive(false);
                 _serverSettingsUiObject.SetActive(true);
@@ -236,7 +236,7 @@ namespace HKMP.UI {
             if (address.Length == 0) {
                 // Let the user know that the address is empty
                 _clientFeedbackText.SetColor(Color.red);
-                _clientFeedbackText.SetText("Address is empty");
+                _clientFeedbackText.SetText("地址不能为空");
                 _clientFeedbackText.SetActive(true);
 
                 return;
@@ -248,7 +248,7 @@ namespace HKMP.UI {
             if (!int.TryParse(portString, out port)) {
                 // Let the user know that the entered port is incorrect
                 _clientFeedbackText.SetColor(Color.red);
-                _clientFeedbackText.SetText("Invalid port");
+                _clientFeedbackText.SetText("端口无效");
                 _clientFeedbackText.SetActive(true);
 
                 return;
@@ -257,9 +257,9 @@ namespace HKMP.UI {
             var username = _usernameInput.GetInput();
             if (username.Length == 0 || username.Length > 20) {
                 if (username.Length > 20) {
-                    _clientFeedbackText.SetText("Username too long");
+                    _clientFeedbackText.SetText("用户名过长");
                 } else if (username.Length == 0) {
-                    _clientFeedbackText.SetText("Username is empty");
+                    _clientFeedbackText.SetText("用户名不能为空");
                 }
 
                 // Let the user know that the username is too long
@@ -289,7 +289,7 @@ namespace HKMP.UI {
 
             // Let the user know that the connection was successful
             _clientFeedbackText.SetColor(Color.green);
-            _clientFeedbackText.SetText("Disconnect success");
+            _clientFeedbackText.SetText("已断开连接");
             _clientFeedbackText.SetActive(true);
 
             // Disable the disconnect button
@@ -302,7 +302,7 @@ namespace HKMP.UI {
         private void OnSuccessfulConnect() {
             // Let the user know that the connection was successful
             _clientFeedbackText.SetColor(Color.green);
-            _clientFeedbackText.SetText("Connection success");
+            _clientFeedbackText.SetText("连接成功");
             _clientFeedbackText.SetActive(true);
 
             // Enable the disconnect button
@@ -312,7 +312,7 @@ namespace HKMP.UI {
         private void OnFailedConnect() {
             // Let the user know that the connection failed
             _clientFeedbackText.SetColor(Color.red);
-            _clientFeedbackText.SetText("Connection failed");
+            _clientFeedbackText.SetText("连接失败");
             _clientFeedbackText.SetActive(true);
 
             // Enable the connect button again
@@ -329,7 +329,7 @@ namespace HKMP.UI {
             if (!int.TryParse(portString, out port)) {
                 // Let the user know that the entered port is incorrect
                 _serverFeedbackText.SetColor(Color.red);
-                _serverFeedbackText.SetText("Invalid port");
+                _serverFeedbackText.SetText("端口无效");
                 _serverFeedbackText.SetActive(true);
 
                 return;
@@ -350,7 +350,7 @@ namespace HKMP.UI {
 
             // Let the user know that the server has been started
             _serverFeedbackText.SetColor(Color.green);
-            _serverFeedbackText.SetText("Started server");
+            _serverFeedbackText.SetText("服务器已启动");
             _serverFeedbackText.SetActive(true);
         }
 
@@ -366,7 +366,7 @@ namespace HKMP.UI {
 
             // Let the user know that the server has been stopped
             _serverFeedbackText.SetColor(Color.green);
-            _serverFeedbackText.SetText("Stopped server");
+            _serverFeedbackText.SetText("服务器已停止");
             _serverFeedbackText.SetActive(true);
         }
     }

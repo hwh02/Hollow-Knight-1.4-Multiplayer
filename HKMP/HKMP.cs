@@ -10,7 +10,7 @@ namespace HKMP {
         private ModSettings _modSettings = new ModSettings();
 
         public override string GetVersion() {
-            return "0.5.0-legacy.1";
+            return "0.5.0-legacy.2";
         }
 
         public override void Initialize() {

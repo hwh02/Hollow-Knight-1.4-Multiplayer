@@ -199,7 +199,7 @@ namespace HKMP.Game.Client {
                     SetGameManagerTimeScale(0);
                 }
 
-                UI.UIManager.InfoBox.AddMessage("You are disconnected from the server");
+                UI.UIManager.InfoBox.AddMessage("已断开与服务器的连接");
             } else {
                 Logger.Warn(this, "Could not disconnect client, it was not connected");
             }
@@ -235,7 +235,7 @@ namespace HKMP.Game.Client {
 
             _netClient.UpdateManager.SetTeamUpdate(team);
 
-            UI.UIManager.InfoBox.AddMessage($"You are now in Team {team}");
+            UI.UIManager.InfoBox.AddMessage($"你已加入{GetTeamDisplayName(team)}队");
         }
 
         public void ChangeSkin(byte skinId) {
@@ -288,7 +288,7 @@ namespace HKMP.Game.Client {
 
             MonoBehaviourUtil.Instance.OnUpdateEvent += CheckHeartBeat;
 
-            UI.UIManager.InfoBox.AddMessage("You are connected to the server");
+            UI.UIManager.InfoBox.AddMessage("已连接到服务器");
         }
 
         private void OnServerShutdown() {
@@ -301,7 +301,7 @@ namespace HKMP.Game.Client {
         private void OnPlayerConnect(PlayerConnect playerConnect) {
             Logger.Info(this, $"Received PlayerConnect data for ID: {playerConnect.Id}");
 
-            UI.UIManager.InfoBox.AddMessage($"Player '{playerConnect.Username}' connected to the server");
+            UI.UIManager.InfoBox.AddMessage($"玩家“{playerConnect.Username}”已加入服务器");
         }
 
         private void OnPlayerDisconnect(ClientPlayerDisconnect playerDisconnect) {
@@ -316,7 +316,7 @@ namespace HKMP.Game.Client {
             // Destroy map icon
             _mapManager.RemovePlayerIcon(id);
 
-            UI.UIManager.InfoBox.AddMessage($"Player '{username}' disconnected from the server");
+            UI.UIManager.InfoBox.AddMessage($"玩家“{username}”已断开连接");
         }
 
         private void OnPlayerAlreadyInScene(ClientPlayerAlreadyInScene alreadyInScene) {
@@ -432,7 +432,7 @@ namespace HKMP.Game.Client {
             if (_gameSettings.IsPvpEnabled != update.GameSettings.IsPvpEnabled) {
                 pvpChanged = true;
 
-                var message = $"PvP is now {(update.GameSettings.IsPvpEnabled ? "enabled" : "disabled")}";
+                var message = $"PvP 已{(update.GameSettings.IsPvpEnabled ? "启用" : "关闭")}";
 
                 UI.UIManager.InfoBox.AddMessage(message);
                 Logger.Info(this, message);
@@ -443,7 +443,7 @@ namespace HKMP.Game.Client {
                 bodyDamageChanged = true;
 
                 var message =
-                    $"Body damage is now {(update.GameSettings.IsBodyDamageEnabled ? "enabled" : "disabled")}";
+                    $"接触伤害已{(update.GameSettings.IsBodyDamageEnabled ? "启用" : "关闭")}";
 
                 UI.UIManager.InfoBox.AddMessage(message);
                 Logger.Info(this, message);
@@ -454,7 +454,7 @@ namespace HKMP.Game.Client {
                 alwaysShowMapChanged = true;
 
                 var message =
-                    $"Map icons are now{(update.GameSettings.AlwaysShowMapIcons ? "" : " not")} always visible";
+                    $"地图位置已{(update.GameSettings.AlwaysShowMapIcons ? "始终显示" : "取消始终显示")}";
 
                 UI.UIManager.InfoBox.AddMessage(message);
                 Logger.Info(this, message);
@@ -466,7 +466,7 @@ namespace HKMP.Game.Client {
                 onlyCompassChanged = true;
 
                 var message =
-                    $"Map icons are {(update.GameSettings.OnlyBroadcastMapIconWithWaywardCompass ? "now only" : "not")} broadcast when wearing the Wayward Compass charm";
+                    $"地图位置{(update.GameSettings.OnlyBroadcastMapIconWithWaywardCompass ? "仅在装备任性的指南针时共享" : "不再限制为装备任性的指南针时共享")}";
 
                 UI.UIManager.InfoBox.AddMessage(message);
                 Logger.Info(this, message);
@@ -476,7 +476,7 @@ namespace HKMP.Game.Client {
             if (_gameSettings.DisplayNames != update.GameSettings.DisplayNames) {
                 displayNamesChanged = true;
 
-                var message = $"Names are {(update.GameSettings.DisplayNames ? "now" : "no longer")} displayed";
+                var message = $"玩家头顶名称已{(update.GameSettings.DisplayNames ? "显示" : "隐藏")}";
 
                 UI.UIManager.InfoBox.AddMessage(message);
                 Logger.Info(this, message);
@@ -486,7 +486,7 @@ namespace HKMP.Game.Client {
             if (_gameSettings.TeamsEnabled != update.GameSettings.TeamsEnabled) {
                 teamsChanged = true;
 
-                var message = $"Teams are {(update.GameSettings.TeamsEnabled ? "now" : "no longer")} enabled";
+                var message = $"队伍功能已{(update.GameSettings.TeamsEnabled ? "启用" : "关闭")}";
 
                 UI.UIManager.InfoBox.AddMessage(message);
                 Logger.Info(this, message);
@@ -496,7 +496,7 @@ namespace HKMP.Game.Client {
             if (_gameSettings.AllowSkins != update.GameSettings.AllowSkins) {
                 allowSkinsChanged = true;
                 
-                var message = $"Skins are {(update.GameSettings.AllowSkins ? "now" : "no longer")} enabled";
+                var message = $"玩家皮肤已{(update.GameSettings.AllowSkins ? "启用" : "关闭")}";
 
                 UI.UIManager.InfoBox.AddMessage(message);
                 Logger.Info(this, message);
@@ -656,6 +656,21 @@ namespace HKMP.Game.Client {
             Logger.Info(this, "Sending PlayerDisconnect packet");
             _netClient.UpdateManager.SetDisconnect();
             _netClient.Disconnect();
+        }
+
+        private static string GetTeamDisplayName(Team team) {
+            switch (team) {
+                case Team.Moss:
+                    return "苔藓";
+                case Team.Hive:
+                    return "蜂巢";
+                case Team.Grimm:
+                    return "格林";
+                case Team.Lifeblood:
+                    return "生命血";
+                default:
+                    return "无";
+            }
         }
 
         private static void SetGameManagerTimeScale(float timeScale) {

@@ -100,7 +100,7 @@ namespace HKMP.UI {
             var nextPageButton = new ButtonComponent(
                 _settingsUiObject,
                 new Vector2(x, y),
-                "Next page"
+                "下一页"
             );
             nextPageButton.SetOnPress(() => {
                 // Disable old current page
@@ -120,7 +120,7 @@ namespace HKMP.UI {
             var previousPageButton = new ButtonComponent(
                 _settingsUiObject,
                 new Vector2(x, y),
-                "Previous page"
+                "上一页"
             );
             previousPageButton.SetOnPress(() => {
                 // Disable old current page
@@ -140,7 +140,7 @@ namespace HKMP.UI {
             var saveSettingsButton = new ButtonComponent(
                 _settingsUiObject,
                 new Vector2(x, y),
-                "Save settings"
+                "保存设置"
             );
             saveSettingsButton.SetOnPress(() => {
                 // TODO: check if there are actually changes, otherwise this button will
@@ -159,7 +159,7 @@ namespace HKMP.UI {
             new ButtonComponent(
                 _settingsUiObject,
                 new Vector2(x, y),
-                "Back"
+                "返回"
             ).SetOnPress(() => {
                 _settingsUiObject.SetActive(false);
                 _connectUiObject.SetActive(true);
@@ -169,147 +169,147 @@ namespace HKMP.UI {
         private void CreateSettings() {
             _settingsEntries = new[] {
                 new SettingsEntry(
-                    "Is PvP Enabled", 
+                    "启用 PvP",
                     typeof(bool),
                     false,
                     _gameSettings.IsPvpEnabled, 
                     o => _gameSettings.IsPvpEnabled = (bool) o
                 ),
                 new SettingsEntry(
-                    "Is body damage enabled", 
+                    "启用接触伤害",
                     typeof(bool), 
                     true,
                     _gameSettings.IsBodyDamageEnabled, 
                     o => _gameSettings.IsBodyDamageEnabled = (bool) o
                 ),
                 new SettingsEntry(
-                    "Always show map locations", 
+                    "始终显示地图位置",
                     typeof(bool), 
                     false,
                     _gameSettings.AlwaysShowMapIcons, 
                     o => _gameSettings.AlwaysShowMapIcons = (bool) o
                 ),
                 new SettingsEntry(
-                    "Only broadcast map with Wayward Compass", 
+                    "仅装备任性的指南针时共享位置",
                     typeof(bool), 
                     true,
                     _gameSettings.OnlyBroadcastMapIconWithWaywardCompass, 
                     o => _gameSettings.OnlyBroadcastMapIconWithWaywardCompass = (bool) o
                 ),
                 new SettingsEntry(
-                    "Display names above players",
+                    "显示玩家头顶名称",
                     typeof(bool),
                     true,
                     _gameSettings.DisplayNames,
                     o => _gameSettings.DisplayNames = (bool) o
                 ),
                 new SettingsEntry(
-                    "Enable teams",
+                    "启用队伍",
                     typeof(bool),
                     false,
                     _gameSettings.TeamsEnabled,
                     o => _gameSettings.TeamsEnabled = (bool) o
                 ),
                 new SettingsEntry(
-                    "Allow skins",
+                    "允许玩家皮肤",
                     typeof(bool),
                     true,
                     _gameSettings.AllowSkins,
                     o => _gameSettings.AllowSkins = (bool) o
                 ),
                 new SettingsEntry(
-                    "Nail damage",
+                    "骨钉伤害",
                     typeof(byte),
                     1,
                     _gameSettings.NailDamage,
                     o => _gameSettings.NailDamage = (byte) o
                 ),
                 new SettingsEntry(
-                    "Grubberfly's Elegy beam damage",
+                    "飞虫挽歌剑气伤害",
                     typeof(byte),
                     1,
                     _gameSettings.GrubberflyElegyDamage,
                     o => _gameSettings.GrubberflyElegyDamage = (byte) o
                 ),
                 new SettingsEntry(
-                    "Vengeful Spirit damage",
+                    "复仇之魂伤害",
                     typeof(byte),
                     1,
                     _gameSettings.VengefulSpiritDamage,
                     o => _gameSettings.VengefulSpiritDamage = (byte) o
                 ),
                 new SettingsEntry(
-                    "Shade Soul damage",
+                    "暗影之魂伤害",
                     typeof(byte),
                     2,
                     _gameSettings.ShadeSoulDamage,
                     o => _gameSettings.ShadeSoulDamage = (byte) o
                 ),
                 new SettingsEntry(
-                    "Desolate Dive damage",
+                    "荒芜俯冲伤害",
                     typeof(byte),
                     1,
                     _gameSettings.DesolateDiveDamage,
                     o => _gameSettings.DesolateDiveDamage = (byte) o
                 ),
                 new SettingsEntry(
-                    "Descending Dark damage",
+                    "黑暗降临伤害",
                     typeof(byte),
                     2,
                     _gameSettings.DescendingDarkDamage,
                     o => _gameSettings.DescendingDarkDamage = (byte) o
                 ),
                 new SettingsEntry(
-                    "Howling Wraiths damage",
+                    "嚎叫幽灵伤害",
                     typeof(byte),
                     1,
                     _gameSettings.HowlingWraithDamage,
                     o => _gameSettings.HowlingWraithDamage = (byte) o
                 ),
                 new SettingsEntry(
-                    "Abyss Shriek damage",
+                    "深渊尖啸伤害",
                     typeof(byte),
                     2,
                     _gameSettings.AbyssShriekDamage,
                     o => _gameSettings.AbyssShriekDamage = (byte) o
                 ),
                 new SettingsEntry(
-                    "Great Slash damage",
+                    "蓄力斩伤害",
                     typeof(byte),
                     2,
                     _gameSettings.GreatSlashDamage,
                     o => _gameSettings.GreatSlashDamage = (byte) o
                 ),
                 new SettingsEntry(
-                    "Dash Slash damage",
+                    "冲刺斩伤害",
                     typeof(byte),
                     2,
                     _gameSettings.DashSlashDamage,
                     o => _gameSettings.DashSlashDamage = (byte) o
                 ),
                 new SettingsEntry(
-                    "Cyclone Slash damage",
+                    "旋风斩伤害",
                     typeof(byte),
                     1,
                     _gameSettings.CycloneSlashDamage,
                     o => _gameSettings.CycloneSlashDamage = (byte) o
                 ),
                 new SettingsEntry(
-                    "Spore Shroom cloud damage",
+                    "蘑菇孢子云伤害",
                     typeof(byte),
                     1,
                     _gameSettings.SporeShroomDamage,
                     o => _gameSettings.SporeShroomDamage = (byte) o
                 ),
                 new SettingsEntry(
-                    "Spore Dung Shroom cloud damage",
+                    "粪孢子云伤害",
                     typeof(byte),
                     1,
                     _gameSettings.SporeDungShroomDamage,
                     o => _gameSettings.SporeDungShroomDamage = (byte) o
                 ),
                 new SettingsEntry(
-                    "Thorns of Agony damage",
+                    "荆棘之痛伤害",
                     typeof(byte),
                     1,
                     _gameSettings.ThornOfAgonyDamage,

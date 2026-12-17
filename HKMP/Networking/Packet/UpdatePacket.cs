@@ -22,17 +22,17 @@ namespace HKMP.Networking.Packet {
             packet.Write(Sequence);
             packet.Write(Ack);
 
-            uint ackFieldInt = 0;
-            uint currentFieldValue = 1;
+            ulong ackFieldBits = 0;
+            ulong currentFieldValue = 1;
             for (var i = 0; i < UdpUpdateManager.AckSize; i++) {
                 if (AckField[i]) {
-                    ackFieldInt |= currentFieldValue;
+                    ackFieldBits |= currentFieldValue;
                 }
 
                 currentFieldValue *= 2;
             }
 
-            packet.Write(ackFieldInt);
+            packet.Write(unchecked((long) ackFieldBits));
         }
 
         protected void ReadHeaders(Packet packet) {
@@ -42,10 +42,10 @@ namespace HKMP.Networking.Packet {
             // Initialize the AckField array
             AckField = new bool[UdpUpdateManager.AckSize];
 
-            var ackFieldInt = packet.ReadUInt();
-            uint currentFieldValue = 1;
+            var ackFieldBits = unchecked((ulong) packet.ReadLong());
+            ulong currentFieldValue = 1;
             for (var i = 0; i < UdpUpdateManager.AckSize; i++) {
-                AckField[i] = (ackFieldInt & currentFieldValue) != 0;
+                AckField[i] = (ackFieldBits & currentFieldValue) != 0;
 
                 currentFieldValue *= 2;
             }

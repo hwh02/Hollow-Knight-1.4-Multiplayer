@@ -65,8 +65,9 @@ $hkmSettings = Join-Path $saveDir "HKMP.GlobalSettings.json"
 
 $apiSha = "64d3d08cdc1a087a92d098ed3491aae8bce904425403b435a2f76e71c4bfdf59"
 $originalSha = "52209e09379bce385473deca8689369d8843bbbca5dd93ed9140ed2ce3f48a11"
-$hkmpSha = "15a7e1c8586c5aa15588a60ce5bd200b3e4c1234dc5e4746c9da8c25589f5bff"
-$oldHkmpSha = "bb565d29e776f9ed25eea3611868497e0cbafcac820a2a7a901df94daab42ceb"
+$hkmpSha = "8d9dd31dc7e0f88487e07b7962d547c7e81e52346ef4383f9720d64a384dad96"
+$previousHkmpSha = "15a7e1c8586c5aa15588a60ce5bd200b3e4c1234dc5e4746c9da8c25589f5bff"
+$olderLegacySha = "bb565d29e776f9ed25eea3611868497e0cbafcac820a2a7a901df94daab42ceb"
 
 Info "Game directory: $GameDir"
 
@@ -92,11 +93,13 @@ if (-not (Test-Path -LiteralPath $assembly -PathType Leaf)) {
 if (Test-Path -LiteralPath $hkmp -PathType Leaf) {
     $sha = Get-Sha256 $hkmp
     if ($sha -eq $hkmpSha) {
-        Pass "Mods\HKMP.dll matches release v0.5.0-legacy.1"
-    } elseif ($sha -eq $oldHkmpSha) {
-        Warn "Mods\HKMP.dll is the earlier v0.5.0-legacy.1 build. Update to the sanitized release."
+        Pass "Mods\HKMP.dll matches release v0.5.0-legacy.2"
+    } elseif ($sha -eq $previousHkmpSha) {
+        Warn "Mods\HKMP.dll is v0.5.0-legacy.1. Update both players to v0.5.0-legacy.2; the two versions cannot mix."
+    } elseif ($sha -eq $olderLegacySha) {
+        Warn "Mods\HKMP.dll is an earlier legacy.1 build. Update both players to v0.5.0-legacy.2."
     } else {
-        Warn "HKMP.dll exists but is not the verified HKMP Legacy 1.4 release (SHA256 $sha)."
+        Warn "HKMP.dll exists but is not the verified Hollow Knight 1.4 Multiplayer release (SHA256 $sha)."
     }
 } else {
     $nested = @(Get-ChildItem -LiteralPath $modsDir -Filter "HKMP.dll" -File -Recurse -ErrorAction SilentlyContinue)

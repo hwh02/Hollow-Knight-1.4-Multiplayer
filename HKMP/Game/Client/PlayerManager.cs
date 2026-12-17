@@ -305,7 +305,7 @@ namespace HKMP.Game.Client {
             
             UpdatePlayerTeam(id, team);
             
-            UI.UIManager.InfoBox.AddMessage($"Player '{playerTeamUpdate.Username}' is now in Team {team}");
+            UI.UIManager.InfoBox.AddMessage($"玩家“{playerTeamUpdate.Username}”已加入{GetTeamDisplayName(team)}队");
         }
 
         /**
@@ -461,6 +461,21 @@ namespace HKMP.Game.Client {
                         nameObject.SetActive(_gameSettings.DisplayNames);
                     }
                 }
+            }
+        }
+
+        private static string GetTeamDisplayName(Team team) {
+            switch (team) {
+                case Team.Moss:
+                    return "苔藓";
+                case Team.Hive:
+                    return "蜂巢";
+                case Team.Grimm:
+                    return "格林";
+                case Team.Lifeblood:
+                    return "生命血";
+                default:
+                    return "无";
             }
         }
 

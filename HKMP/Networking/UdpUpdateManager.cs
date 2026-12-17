@@ -11,7 +11,10 @@ namespace HKMP.Networking {
      */
     public abstract class UdpUpdateManager {
         // This class exists solely to host a non-generic version of the const
-        public const int AckSize = 32;
+        // A 64-packet acknowledgement window covers just over one second at the
+        // high send rate, which avoids treating Tailscale/Internet jitter as a
+        // permanently lost packet while reliable events wait for retransmission.
+        public const int AckSize = 64;
     }
     
     public abstract class UdpUpdateManager<TOutgoing> : UdpUpdateManager where TOutgoing : UpdatePacket, new() {

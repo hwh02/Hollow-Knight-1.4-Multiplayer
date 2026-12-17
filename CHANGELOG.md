@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.5.0-legacy.2
+
+- Renamed the project presentation to **Hollow Knight 1.4 Multiplayer** while keeping HKMP v0.5.0 attribution and GPL-3.0 licensing.
+- Localized the in-game connection, client settings, server settings and status messages into Simplified Chinese.
+- Prefer the game's bundled `NotoSerifCJKsc-Regular` / CJK TextMeshPro fonts for the localized panel, with the original Trajan fonts as fallback.
+- Expanded the UDP acknowledgement field from 32 to 64 bits and tuned send/congestion thresholds for private VPN links with higher jitter.
+- Lowered routine packet-RTT expiration messages from info to debug to reduce log noise during unstable connections.
+- Kept the experimental False Knight entity hook disabled; this release still does not claim Boss or ordinary-enemy synchronization.
+- Compiles with zero warnings and zero errors against Modding API `1.4.3.2-60`.
+
+**Protocol note:** the `legacy.2` UDP acknowledgement header is not compatible with `legacy.1`. Every player in a session must use the same release.
+
+The feature set integrated into `legacy.2` was exercised with a local two-instance smoke test before the final version metadata bump: host/guest connection, same-scene player spawning, PvP setting propagation and Chinese UI font loading were observed. Long-running play, live PvP damage, WAN stability and Boss synchronization remain untested or unsupported.
+
 ## 0.5.0-legacy.1
 
 - Forked upstream HKMP `v0.5.0` (GPL-3.0).
@@ -14,7 +28,7 @@
 
 ## Known limitations
 
-- Ordinary enemies and Bosses are not synchronized by the v0.5.0 base. The experimental entity hook is disabled, and player projectiles/attacks are visual or PvP-only rather than damage to another client's enemies.
+- Ordinary enemies and Bosses are not synchronized by the v0.5.0 base. The experimental entity hook remains disabled, and player projectiles/attacks are visual or PvP-only rather than damage to another client's enemies.
 - Each player's world progression, Geo, Shade and Boss defeat state remain tied to that player's save.
 - The inherited TCP/UDP protocol is unencrypted and has no account authentication; use only with trusted players on a private VPN.
 

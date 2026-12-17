@@ -62,7 +62,7 @@ namespace HKMP.UI {
                     parent,
                     position - new Vector2(0, 60 + (doubleLine ? 25 : 0)),
                     new Vector2(InputWidth, 20),
-                    "default value: " + defaultValue,
+                    "默认值：" + defaultValue,
                     FontManager.UIFontRegular,
                     alignment: TextAnchor.MiddleLeft
                 );
@@ -88,7 +88,7 @@ namespace HKMP.UI {
                     parent,
                     position - new Vector2(-40, 30 + (doubleLine ? 25 : 0)),
                     new Vector2(InputWidth, 20),
-                    "default value: " + defaultValue,
+                    "默认值：" + defaultValue,
                     FontManager.UIFontRegular,
                     alignment: TextAnchor.MiddleLeft
                 );

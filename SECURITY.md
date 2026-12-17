@@ -2,7 +2,7 @@
 
 ## Supported state
 
-`HKMP-Legacy-1.4` is an experimental backport of HKMP 0.5.0. It is suitable only for trusted private sessions.
+`Hollow-Knight-1.4-Multiplayer` is an unofficial experimental port of HKMP 0.5.0. It is suitable only for trusted private sessions.
 
 ## Known transport limitations
 

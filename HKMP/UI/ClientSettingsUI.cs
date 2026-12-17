@@ -51,7 +51,7 @@ namespace HKMP.UI {
             new ButtonComponent(
                 _settingsUiObject,
                 new Vector2(x, y),
-                "Back"
+                "返回"
             ).SetOnPress(() => {
                 _settingsUiObject.SetActive(false);
                 _connectUiObject.SetActive(true);
@@ -63,7 +63,7 @@ namespace HKMP.UI {
                 _settingsUiObject,
                 new Vector2(x, y),
                 new Vector2(200, 30),
-                "Team Selection",
+                "队伍选择",
                 FontManager.UIFontRegular,
                 18
             );
@@ -75,11 +75,11 @@ namespace HKMP.UI {
                 new Vector2(x, y),
                 new Vector2(300, 35),
                 new[] {
-                    "No team",
-                    "Moss",
-                    "Hive",
-                    "Grimm",
-                    "Lifeblood",
+                    "无队伍",
+                    "苔藓",
+                    "蜂巢",
+                    "格林",
+                    "生命血",
                 },
                 0
             );
@@ -121,7 +121,7 @@ namespace HKMP.UI {
             var skinSetting = new SettingsUIEntry(
                 _settingsUiObject,
                 new Vector2(x, y),
-                "Player skin ID",
+                "玩家皮肤 ID",
                 typeof(byte),
                 0,
                 0,
@@ -135,7 +135,7 @@ namespace HKMP.UI {
             new ButtonComponent(
                 _settingsUiObject,
                 new Vector2(x, y),
-                "Apply skin"
+                "应用皮肤"
             ).SetOnPress(skinSetting.ApplySetting);
 
             y -= 40;
@@ -145,7 +145,7 @@ namespace HKMP.UI {
             new SettingsUIEntry(
                 _settingsUiObject,
                 new Vector2(x, y),
-                "Display ping",
+                "显示延迟",
                 typeof(bool),
                 false,
                 _modSettings.DisplayPing,
