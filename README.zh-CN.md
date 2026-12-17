@@ -107,6 +107,22 @@ PvP 默认关闭。
 
 ## 常见问题
 
+**先运行只读诊断脚本**
+
+启动打好补丁的游戏，进入存档并暂停，然后在源码目录运行：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\diagnose.ps1
+```
+
+如果使用解压后的 Release 压缩包，`diagnose.ps1` 就在压缩包根目录：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\diagnose.ps1
+```
+
+脚本会自动识别正在运行的游戏，检查 EXE、Modding API 修补版 `Assembly-CSharp.dll`、`Mods\HKMP.dll`、Mod 是否启用、右 Alt 绑定以及当前 `ModLog.txt`，不会修改任何文件。若要检查未运行的游戏，可传入 `-GameDir "D:\游戏目录"`。
+
 **游戏里看不到 HKMP**
 
 - 确认 `HKMP.dll` 直接放在 `hollow_knight_Data\Managed\Mods` 中。

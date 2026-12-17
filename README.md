@@ -107,6 +107,22 @@ Leave PvP disabled for normal co-op Boss fights.
 
 ## Troubleshooting
 
+**Run the read-only diagnostic**
+
+Start the modded game, load a save, and pause it. From a source checkout run:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\diagnose.ps1
+```
+
+If you extracted the release ZIP, `diagnose.ps1` is in the same folder:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\diagnose.ps1
+```
+
+The script detects the running game and checks the EXE, Modding API-patched `Assembly-CSharp.dll`, `Mods\HKMP.dll`, enabled state, Right Alt binding, and current `ModLog.txt`. It does not modify any files. To check a game that is not running, pass `-GameDir "D:\path\to\Hollow Knight"`.
+
 **HKMP does not appear**
 
 - Confirm `HKMP.dll` is directly inside `hollow_knight_Data\Managed\Mods`.
