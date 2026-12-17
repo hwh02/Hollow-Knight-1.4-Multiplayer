@@ -116,8 +116,6 @@ Leave PvP disabled for normal co-op Boss fights.
 **The game closes at startup**
 
 - Look for `OutOfMemoryException` and launch with `-noheap`.
-- If Steam++ or another accelerator is active, try turning its GitHub interception off while launching local mods; it is unrelated to the game.
-
 **Connection failed**
 
 - The host must press **Start**, and the same port must be open for both TCP and UDP.

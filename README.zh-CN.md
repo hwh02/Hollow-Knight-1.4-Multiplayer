@@ -116,8 +116,6 @@ PvP 默认关闭。
 **游戏启动时直接关闭**
 
 - 在 `output_log.txt` 中查找 `OutOfMemoryException`，然后使用 `-noheap` 参数启动。
-- 如果 Steam++ 等加速工具正在拦截相关进程，可尝试只在启动本地 Mod 时关闭其网络加速；它与游戏 Mod 本身没有关系。
-
 **连接失败**
 
 - 房主必须先点击 **Start**，并确保同一端口同时开放 TCP 和 UDP。
